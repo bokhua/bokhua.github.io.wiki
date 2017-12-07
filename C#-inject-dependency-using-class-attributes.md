@@ -1,3 +1,15 @@
+## Description
+There are different ways to manage dependency injections including factory mode, constructor mode. Here I include one different approach, which uses C# class attribute feature. All you need to do is to inherit _**DependencyModel**_ and custom attribute _**Depedency**_
+```CSharp
+public class TestClass : DependencyModel
+{
+    [Dependency(typeof(FileLogger))]
+
+    public ILogger MyLogger { get; set; }
+}
+```
+in your class, then it will auto inject _**FileLogger**_ as _**ILogger**_ implementation. Check the detailed source code below.
+
 ## Create dependency class
 **Depedency.cs**
 ```CSharp
@@ -122,10 +134,12 @@ namespace Test
     {
         // Dependency injection using Dependency constructor param. I prefer this for less typing.
         [Dependency(typeof(DBLogger))]
+
         public ILogger Logger1 { get; set; }
 
         // Dependency injection using Dependency class member
         [Dependency(DependentType = typeof(FileLogger))]
+
         public ILogger Logger2 { get; set; }
 
         public TestCase()
