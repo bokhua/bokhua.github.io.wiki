@@ -81,7 +81,6 @@ namespace Test
 
 **ILogger.cs**
 ```CSharp
-using System;
 
 namespace Test
 {
@@ -94,7 +93,6 @@ namespace Test
 
 **FileLogger.cs**
 ```CSharp
-using System;
 
 namespace Test
 {
@@ -110,7 +108,6 @@ namespace Test
 
 **DBLogger.cs**
 ```CSharp
-using System;
 
 namespace Test
 {
@@ -128,6 +125,7 @@ namespace Test
 
 **TestCase.cs**
 ```CSharp
+
 namespace Test
 {
     public class TestCase : DependencyModel // Inherit DependencyModel, to auto inject all properties' dependencyies
