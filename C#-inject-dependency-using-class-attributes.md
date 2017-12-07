@@ -10,7 +10,7 @@ public class TestClass : DependencyModel
 ```
 in your class, then it will auto inject _**FileLogger**_ as _**ILogger**_ implementation. Check the detailed source code below.
 
-## Create dependency class
+## Create custom attribute dependency class and base dependency model for auto injection
 **Depedency.cs**
 ```CSharp
 using System;
